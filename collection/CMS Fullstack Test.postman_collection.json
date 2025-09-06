@@ -1,0 +1,246 @@
+{
+	"info": {
+		"_postman_id": "9ab297ed-e90e-465a-bb40-01254be0dd8c",
+		"name": "CMS Fullstack Test",
+		"description": "Collection untuk tes coding CMS — includes login, CRUD Content Types, Entries, Upload, dan Public API",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "31751151",
+		"_collection_link": "https://restless-station-751927.postman.co/workspace/SID-FIX~3c0a1284-4971-405a-8d4d-bd5ae5b94645/collection/31751151-9ab297ed-e90e-465a-bb40-01254be0dd8c?action=share&source=collection_link&creator=31751151"
+	},
+	"item": [
+		{
+			"name": "Login",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"email\": \"admin@example.com\",\n  \"password\": \"password\"\n}"
+				},
+				"url": {
+					"raw": "http://localhost:8000/api/login",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8000",
+					"path": [
+						"api",
+						"login"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Create Content Type",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "Bearer {{token}}"
+					},
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"name\": \"Blog Post\",\n  \"slug\": \"blog-post\",\n  \"permalink\": \"/blog/{{slug}}\"\n}"
+				},
+				"url": {
+					"raw": "http://localhost:8000/api/admin/content-types",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8000",
+					"path": [
+						"api",
+						"admin",
+						"content-types"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "List Content Types",
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "Bearer {{token}}"
+					},
+					{
+						"key": "Accept",
+						"value": "application/json"
+					}
+				],
+				"url": {
+					"raw": "http://localhost:8000/api/admin/content-types",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8000",
+					"path": [
+						"api",
+						"admin",
+						"content-types"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Create Entry",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "Bearer {{token}}"
+					},
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"title\": \"Judul Post\",\n  \"slug\": \"judul-post\",\n  \"content\": \"Ini konten blog\",\n  \"status\": \"draft\"\n}"
+				},
+				"url": {
+					"raw": "http://localhost:8000/api/admin/content-types/blog-post/entries",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8000",
+					"path": [
+						"api",
+						"admin",
+						"content-types",
+						"blog-post",
+						"entries"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Publish Entry",
+			"request": {
+				"method": "PUT",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "Bearer {{token}}"
+					},
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"status\": \"published\"\n}"
+				},
+				"url": {
+					"raw": "http://localhost:8000/api/admin/content-types/blog-post/entries/1",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8000",
+					"path": [
+						"api",
+						"admin",
+						"content-types",
+						"blog-post",
+						"entries",
+						"1"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Fetch Public Entries",
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "Accept",
+						"value": "application/json"
+					}
+				],
+				"url": {
+					"raw": "http://localhost:8000/api/content/blog-post",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8000",
+					"path": [
+						"api",
+						"content",
+						"blog-post"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Upload Media",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "Bearer {{token}}"
+					}
+				],
+				"body": {
+					"mode": "formdata",
+					"formdata": [
+						{
+							"key": "file",
+							"type": "file",
+							"src": "/path/to/file.jpg"
+						}
+					]
+				},
+				"url": {
+					"raw": "http://localhost:8000/api/admin/upload",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8000",
+					"path": [
+						"api",
+						"admin",
+						"upload"
+					]
+				}
+			},
+			"response": []
+		}
+	],
+	"variable": [
+		{
+			"key": "token",
+			"value": ""
+		}
+	]
+}
